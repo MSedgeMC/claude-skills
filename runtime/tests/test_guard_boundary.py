@@ -205,9 +205,7 @@ def test_tamper_scan_does_not_read_a_regex_test_call_as_a_test_case(git_repo, ca
 
 
 @pytest.mark.parametrize("declaration", ["test", "it"])
-def test_tamper_scan_flags_a_real_test_case_with_no_assertion_beside_a_regex_test_call(
-    git_repo, capsys, declaration
-):
+def test_tamper_scan_flags_a_real_test_case_with_no_assertion_beside_a_regex_test_call(git_repo, capsys, declaration):
     marker.start(git_repo.root, "demo", "T1", "goal")
     source = f"{declaration}(`checks values`, () => {{ /pattern/.test(value) }})\n"
     git_repo.write("tests/test_case.test.js", source)
