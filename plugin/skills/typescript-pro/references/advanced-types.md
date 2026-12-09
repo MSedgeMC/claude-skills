@@ -206,12 +206,12 @@ type UserPaths = PathsToProps<User>;
 // Covariance (return types)
 type Producer<T> = () => T;
 let stringProducer: Producer<string> = () => 'hello';
-let objectProducer: Producer<object> = stringProducer; // OK: string is object
+let unknownProducer: Producer<unknown> = stringProducer; // OK: string is assignable to unknown
 
 // Contravariance (parameter types)
 type Consumer<T> = (value: T) => void;
-let objectConsumer: Consumer<object> = (obj) => console.log(obj);
-let stringConsumer: Consumer<string> = objectConsumer; // OK in strict mode
+let unknownConsumer: Consumer<unknown> = (obj) => console.log(obj);
+let stringConsumer: Consumer<string> = unknownConsumer; // OK in strict mode
 
 // Invariance (mutable properties)
 interface Box<T> {
