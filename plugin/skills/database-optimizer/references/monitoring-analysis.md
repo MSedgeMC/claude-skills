@@ -221,14 +221,13 @@ LIMIT 20;
 
 -- Statements with full table scans
 SELECT
-    OBJECT_SCHEMA as db,
-    OBJECT_NAME as tbl,
+    SCHEMA_NAME as db,
+    DIGEST_TEXT as query,
     COUNT_STAR as exec_count,
     SUM_NO_INDEX_USED as full_scans,
     SUM_NO_GOOD_INDEX_USED as bad_index
-FROM performance_schema.table_io_waits_summary_by_index_usage
-WHERE INDEX_NAME IS NULL
-  AND OBJECT_SCHEMA NOT IN ('performance_schema', 'mysql', 'sys')
+FROM performance_schema.events_statements_summary_by_digest
+WHERE SCHEMA_NAME NOT IN ('performance_schema', 'mysql', 'sys')
   AND COUNT_STAR > 0
 ORDER BY SUM_NO_INDEX_USED DESC;
 
