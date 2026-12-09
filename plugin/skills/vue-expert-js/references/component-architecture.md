@@ -37,7 +37,11 @@ const props = defineProps({
 ```vue
 <script setup>
 const emit = defineEmits(['update', 'delete', 'close'])
+</script>
+```
 
+```vue
+<script setup>
 // With validation
 const emit = defineEmits({
   /** @param {string} value */
