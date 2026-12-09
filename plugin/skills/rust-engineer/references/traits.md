@@ -52,7 +52,7 @@ impl Container for Vec<i32> {
     }
 
     fn get(&self, index: usize) -> Option<&i32> {
-        self.get(index)
+        self.as_slice().get(index)
     }
 }
 
