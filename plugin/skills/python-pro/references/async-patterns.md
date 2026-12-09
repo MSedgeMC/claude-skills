@@ -320,8 +320,11 @@ class AsyncRange:
         return value
 
 # Usage
-async for i in AsyncRange(0, 5):
-    print(i)
+async def main() -> None:
+    async for i in AsyncRange(0, 5):
+        print(i)
+
+asyncio.run(main())
 ```
 
 ## Mixing Sync and Async
