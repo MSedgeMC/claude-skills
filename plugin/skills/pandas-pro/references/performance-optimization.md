@@ -42,7 +42,7 @@ print(memory_pct)
 ```python
 def memory_profile(df: pd.DataFrame) -> pd.DataFrame:
     """Profile memory usage by column with optimization suggestions."""
-    memory_bytes = df.memory_usage(deep=True)
+    memory_bytes = df.memory_usage(deep=True, index=False)
 
     profile = pd.DataFrame({
         'dtype': df.dtypes,
@@ -66,10 +66,9 @@ def memory_profile(df: pd.DataFrame) -> pd.DataFrame:
             else:
                 suggestions.append("OK")
         elif dtype == 'int64':
-            if df[col].max() < 2**31 and df[col].min() >= -2**31:
-                suggestions.append("Downcast to int32")
-            if df[col].max() < 2**15 and df[col].min() >= -2**15:
-                suggestions.append("Downcast to int16")
+            hi, lo = df[col].max(), df[col].min()
+            bits = 16 if hi < 2**15 and lo >= -2**15 else 32 if hi < 2**31 and lo >= -2**31 else None
+            suggestions.append(f"Downcast to int{bits}" if bits else "OK")
         elif dtype == 'float64':
             suggestions.append("Consider float32 if precision allows")
         else:
