@@ -33,7 +33,7 @@ An error inside a hook is handled by mode. In a goal run it fails safe the same 
 
 In goal mode, `PreToolUse` also denies an edit-tool call that targets the guard's own files: the worktree's `ticket-guard/` folder and the shared one that holds `decisions.jsonl`. Guard commands are the only writers. The hook sees edit tools only. A shell command that writes those files is outside the guard.
 
-When `uv` is missing or can't get a Python 3.11 or later, the hook exits non-zero, Claude Code treats that as a non-blocking error, and the edit goes through. The boundary checks in `ticket:complete` still catch what the hook missed.
+When `uv` is missing or can't get a Python 3.11 or later, the shell line in `hooks.json` exits 2, which Claude Code reads as a block, not a non-blocking error: the edit is denied and the message says the guard could not run. Without a marker the line exits 0 before this check. The boundary checks in `ticket:complete` still catch what the guard could not check.
 
 ## Hooks
 
