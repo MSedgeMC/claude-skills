@@ -75,6 +75,7 @@ print(f"Allowed downtime: {budget.allowed_downtime}")
 Burn rate measures how fast you're consuming error budget.
 
 ```python
+from datetime import timedelta
 from typing import NamedTuple
 
 class BurnRateAlert(NamedTuple):

@@ -161,6 +161,9 @@ print(f"1% can be slow: {latency_slo.error_budget * 100}%")
 ## Multi-Window SLO Tracking
 
 ```python
+from datetime import timedelta
+from typing import Dict
+
 class MultiWindowSLO:
     """Track SLO compliance across multiple time windows."""
 
